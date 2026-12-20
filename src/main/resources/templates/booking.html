@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Booking</title><link rel="stylesheet" th:href="@{/style.css}"></head>
+<body>
+<nav><a th:href="@{/}">Schedule</a><a th:href="@{/admin}">Admin Panel</a></nav>
+<h1>Thank you, <span th:text="${booking.customerName}"></span>!</h1>
+<p>Booking #<span th:text="${booking.id}"></span></p>
+<table>
+  <tr><th>Movie</th><th>Start</th><th>Price</th></tr>
+  <tr th:each="s : ${booking.screenings}">
+    <td th:text="${s.movieTitle}"></td>
+    <td th:text="${#temporals.format(s.startTime,'yyyy-MM-dd HH:mm')}"></td>
+    <td th:text="${#numbers.formatDecimal(s.price,1,2)}"></td>
+  </tr>
+</table>
+<p><b>Total: <span th:text="${#numbers.formatDecimal(booking.total,1,2)}"></span></b></p>
+</body>
+</html>

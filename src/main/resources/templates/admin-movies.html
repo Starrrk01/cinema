@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Admin - Movies</title><link rel="stylesheet" th:href="@{/style.css}"></head>
+<body>
+<nav><a th:href="@{/}">Schedule</a><a th:href="@{/admin}">Movies</a><a th:href="@{/admin/screenings}">Screenings</a><a th:href="@{/admin/bookings}">Bookings</a></nav>
+<h1>Admin: Movies</h1>
+<table>
+  <tr><th>ID</th><th>Title</th><th>Genre</th><th>Duration (min)</th><th>Actions</th></tr>
+  <tr th:each="m : ${movies}">
+    <td th:text="${m.id}"></td>
+    <td th:text="${m.title}"></td>
+    <td th:text="${m.genre}"></td>
+    <td th:text="${m.durationMin}"></td>
+    <td>
+      <a th:href="@{/admin/movies/{id}/edit(id=${m.id})}">Edit</a>
+      <form class="inline" th:action="@{/admin/movies/{id}/delete(id=${m.id})}" method="post">
+        <button type="submit">Delete</button>
+      </form>
+    </td>
+  </tr>
+</table>
+
+<h2 th:text="${movie.id == null} ? 'Add movie' : 'Edit movie #' + ${movie.id}"></h2>
+<form th:action="${movie.id == null} ? @{/admin/movies} : @{/admin/movies/{id}(id=${movie.id})}" method="post">
+  <input name="title" placeholder="Title" th:value="${movie.title}"><br>
+  <input name="genre" placeholder="Genre" th:value="${movie.genre}"><br>
+  <input name="durationMin" type="number" placeholder="Duration (min)"
+         th:value="${movie.durationMin > 0} ? ${movie.durationMin}"><br>
+  <button type="submit">Save</button>
+  <a th:if="${movie.id != null}" th:href="@{/admin}">Cancel</a>
+</form>
+</body>
+</html>

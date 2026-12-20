@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Cinema</title><link rel="stylesheet" th:href="@{/style.css}"></head>
+<body>
+<nav><a th:href="@{/}">Schedule</a><a th:href="@{/admin}">Admin Panel</a></nav>
+<h1>Cinema schedule</h1>
+<form th:action="@{/booking}" method="post">
+  <table>
+    <tr><th></th><th>Movie</th><th>Start</th><th>Price</th><th>Seats left</th></tr>
+    <tr th:each="s : ${screenings}">
+      <td><input type="checkbox" name="screeningIds" th:value="${s.id}" th:disabled="${s.seatsLeft <= 0}"></td>
+      <td th:text="${s.movieTitle}"></td>
+      <td th:text="${#temporals.format(s.startTime,'yyyy-MM-dd HH:mm')}"></td>
+      <td th:text="${#numbers.formatDecimal(s.price,1,2)}"></td>
+      <td><span th:if="${s.seatsLeft > 0}" th:text="${s.seatsLeft}"></span>
+          <span th:if="${s.seatsLeft <= 0}" class="err">Sold out</span></td>
+    </tr>
+  </table>
+  <label>Your name: <input type="text" name="customerName"></label>
+  <button type="submit">Buy tickets</button>
+</form>
+</body>
+</html>

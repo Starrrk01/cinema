@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Admin - Screenings</title><link rel="stylesheet" th:href="@{/style.css}"></head>
+<body>
+<nav><a th:href="@{/}">Schedule</a><a th:href="@{/admin}">Movies</a><a th:href="@{/admin/screenings}">Screenings</a><a th:href="@{/admin/bookings}">Bookings</a></nav>
+<h1>Admin: Screenings</h1>
+<table>
+  <tr><th>ID</th><th>Movie</th><th>Start</th><th>Price</th><th>Sold / Capacity</th><th>Actions</th></tr>
+  <tr th:each="s : ${screenings}">
+    <td th:text="${s.id}"></td>
+    <td th:text="${s.movieTitle}"></td>
+    <td th:text="${#temporals.format(s.startTime,'yyyy-MM-dd HH:mm')}"></td>
+    <td th:text="${#numbers.formatDecimal(s.price,1,2)}"></td>
+    <td th:text="${s.ticketsSold} + ' / ' + ${s.capacity}"></td>
+    <td>
+      <a th:href="@{/admin/screenings/{id}/edit(id=${s.id})}">Edit</a>
+      <form class="inline" th:action="@{/admin/screenings/{id}/delete(id=${s.id})}" method="post">
+        <button type="submit">Delete</button>
+      </form>
+    </td>
+  </tr>
+</table>
+
+<h2 th:text="${screening.id == null} ? 'Add screening' : 'Edit screening #' + ${screening.id}"></h2>
+<form th:action="${screening.id == null} ? @{/admin/screenings} : @{/admin/screenings/{id}(id=${screening.id})}" method="post">
+  <select name="movieId">
+    <option th:each="m : ${movies}" th:value="${m.id}" th:text="${m.title}"
+            th:selected="${m.id == screening.movieId}"></option>
+  </select><br>
+  <input name="startTime" placeholder="2027-01-31 18:30"
+         th:value="${screening.startTime != null} ? ${#temporals.format(screening.startTime,'yyyy-MM-dd HH:mm')}"><br>
+  <input name="price" placeholder="Price" th:value="${screening.price}"><br>
+  <input name="capacity" type="number" placeholder="Capacity"
+         th:value="${screening.capacity > 0} ? ${screening.capacity}"><br>
+  <button type="submit">Save</button>
+  <a th:if="${screening.id != null}" th:href="@{/admin/screenings}">Cancel</a>
+</form>
+</body>
+</html>
