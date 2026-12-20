@@ -55,4 +55,4 @@ Open http://localhost:8080 (H2 console: http://localhost:8080/h2-console, JDBC U
 `src/main/resources/application.properties`, `schema.sql`, `data.sql`
 
 ## Repository
-GitHub: <paste your repository link here>
+GitHub: <https://github.com/Starrrk01/cinema>
